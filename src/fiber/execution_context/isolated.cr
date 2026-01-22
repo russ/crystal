@@ -48,11 +48,7 @@ module Fiber::ExecutionContext
     @main_fiber : Fiber
 
     # :nodoc:
-    getter(event_loop : Crystal::EventLoop) do
-      evloop = Crystal::EventLoop.create(parallelism: 1)
-      evloop.register(self, index: 0)
-      evloop
-    end
+    getter(event_loop : Crystal::EventLoop) { Crystal::EventLoop.create }
 
     getter? running : Bool = true
     @enqueued = false
@@ -211,12 +207,7 @@ module Fiber::ExecutionContext
         @running = false
         @wait_list.consume_each(&.value.enqueue)
       end
-
-      begin
-        @event_loop.try(&.unregister(self))
-      ensure
-        ExecutionContext.execution_contexts.delete(self)
-      end
+      ExecutionContext.execution_contexts.delete(self)
     end
 
     # Blocks the calling fiber until the isolated context fiber terminates.

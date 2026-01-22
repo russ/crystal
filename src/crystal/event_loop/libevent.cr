@@ -1,5 +1,4 @@
 require "./libevent/event"
-require "./lock"
 
 # :nodoc:
 class Crystal::EventLoop::LibEvent < Crystal::EventLoop
@@ -12,9 +11,6 @@ class Crystal::EventLoop::LibEvent < Crystal::EventLoop
   end
 
   private getter(event_base) { Crystal::EventLoop::LibEvent::Event::Base.new }
-
-  def initialize(parallelism : Int32)
-  end
 
   {% unless flag?(:preview_mt) %}
     # Reinitializes the event loop after a fork.
@@ -30,10 +26,6 @@ class Crystal::EventLoop::LibEvent < Crystal::EventLoop
   end
 
   {% if flag?(:execution_context) %}
-    # the evloop has a single poll instance for the context and only one
-    # scheduler must wait on the evloop at any time
-    include Lock
-
     def run(queue : Fiber::List*, blocking : Bool) : Nil
       Crystal.trace :evloop, "run", blocking: blocking
       @runnables = queue

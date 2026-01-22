@@ -267,11 +267,10 @@ module Crystal
     # Set maximum level of optimization.
     def release!
       @optimization_mode = OptimizationMode::O3
-      @single_module = true
     end
 
     def release?
-      @optimization_mode.o3? && @single_module
+      @optimization_mode.o3?
     end
 
     private def new_program(sources)

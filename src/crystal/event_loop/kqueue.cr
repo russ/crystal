@@ -10,7 +10,7 @@ class Crystal::EventLoop::Kqueue < Crystal::EventLoop::Polling
     @pipe = uninitialized LibC::Int[2]
   {% end %}
 
-  def initialize(parallelism : Int32)
+  def initialize
     # the kqueue instance
     @kqueue = System::Kqueue.new
 
@@ -198,19 +198,21 @@ class Crystal::EventLoop::Kqueue < Crystal::EventLoop::Polling
     end
   end
 
-  private def system_set_timer(time : Time::Instant?) : Nil
+  private def system_set_timer(time : Time::Span?) : Nil
     if time
       flags = LibC::EV_ADD | LibC::EV_ONESHOT | LibC::EV_CLEAR
 
-      # Cannot use `::Time.instant` here because it could be mocked.
-      t = time.duration_since(Crystal::System::Time.instant)
+      seconds, nanoseconds = System::Time.monotonic
+      now = Time::Span.new(seconds: seconds, nanoseconds: nanoseconds)
+      t = time - now
 
-      data = t.total_nanoseconds.to_i64!
-      {% unless LibC.has_constant?(:NOTE_NSECONDS) %}
-        # legacy BSD (and DragonFly) only have millisecond precision, so we
-        # round up to the next millisecond.
-        data = (data + 999_999) // 1_000_000
-      {% end %}
+      data =
+        {% if LibC.has_constant?(:NOTE_NSECONDS) %}
+          t.total_nanoseconds.to_i64!.clamp(0..)
+        {% else %}
+          # legacy BSD (and DragonFly) only have millisecond precision
+          t.positive? ? t.total_milliseconds.to_i64!.clamp(1..) : 0
+        {% end %}
     else
       flags = LibC::EV_DELETE
       data = 0_u64

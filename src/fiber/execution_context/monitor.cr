@@ -48,12 +48,14 @@ module Fiber::ExecutionContext
       loop do
         Thread.sleep(remaining)
 
-        start = Crystal::System::Time.instant
-        yield(start)
-        stop = Crystal::System::Time.instant
+        seconds, nanoseconds = Crystal::System::Time.monotonic
+        start = Time::Span.new(seconds: seconds, nanoseconds: nanoseconds)
 
-        # calculate remaining time for more steady wakeups (minimize exponential
-        # delays)
+        yield(start)
+
+        seconds, nanoseconds = Crystal::System::Time.monotonic
+        stop = Time::Span.new(seconds: seconds, nanoseconds: nanoseconds)
+
         remaining = (start + @every - stop).clamp(Time::Span.zero..)
       rescue exception
         Crystal.print_error_buffered("BUG: %s#every crashed", self.class.name, exception: exception)

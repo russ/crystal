@@ -84,7 +84,7 @@ source code file.
 *-O* _LEVEL_::  Optimization mode: 0 (default), 1, 2, 3. See *OPTIMIZATIONS* for
 details.
 *--release*::
-Compile in release mode. Equivalent to *-O3 --single-module*
+Compile in release mode with O3 optimization and parallel compilation. Use *--single-module* for whole-program optimization if needed
 *-s*, *--stats*::
 Print statistics about the different compiler stages for the current build. Output time and used memory for each compiler process.
 *-p*, *--progress*::
@@ -92,8 +92,9 @@ Print statistics about the progress for the current build.
 *-t*, *--time*::
 Print statistics about the execution time.
 *--single-module*::
-Generate a single LLVM module.  By default, one LLVM module is
-created for each type in a program.  *--release* implies this option.
+Generate a single LLVM module for whole-program optimization.  By default, one LLVM module is
+created for each type in a program, enabling parallel compilation. Use this flag with *--release*
+for maximum optimization at the cost of slower compilation.
 *--threads* _NUM_::
 Maximum number of threads to use for code generation. The default
 is 8 threads.

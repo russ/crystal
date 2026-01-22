@@ -4,7 +4,7 @@ require "../system/unix/eventfd"
 require "../system/unix/timerfd"
 
 class Crystal::EventLoop::Epoll < Crystal::EventLoop::Polling
-  def initialize(parallelism : Int32)
+  def initialize
     # the epoll instance
     @epoll = System::Epoll.new
 
@@ -122,7 +122,7 @@ class Crystal::EventLoop::Epoll < Crystal::EventLoop::Polling
     @epoll.delete(fd) { yield }
   end
 
-  private def system_set_timer(time : Time::Instant?) : Nil
+  private def system_set_timer(time : Time::Span?) : Nil
     if time
       @timerfd.set(time)
     else

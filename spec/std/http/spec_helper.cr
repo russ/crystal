@@ -11,12 +11,12 @@ private def wait_for(&)
             {% else %}
               5.seconds
             {% end %}
-  now = Time.instant
+  now = Time.monotonic
 
   until yield
     Fiber.yield
 
-    if now.elapsed > timeout
+    if (Time.monotonic - now) > timeout
       raise "server failed to start within #{timeout}"
     end
   end

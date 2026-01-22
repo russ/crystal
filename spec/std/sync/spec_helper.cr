@@ -3,7 +3,7 @@ require "wait_group"
 
 module Sync
   def self.eventually(timeout : Time::Span = 1.second, &)
-    start = Time.instant
+    start = Time.monotonic
 
     loop do
       Fiber.yield
@@ -11,7 +11,7 @@ module Sync
       begin
         yield
       rescue ex
-        raise ex if start.elapsed > timeout
+        raise ex if (Time.monotonic - start) > timeout
       else
         break
       end

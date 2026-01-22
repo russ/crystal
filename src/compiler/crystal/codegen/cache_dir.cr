@@ -95,10 +95,12 @@ module Crystal
 
       # Return the first one for which we could create a directory
       candidates.each do |candidate|
-        Dir.mkdir_p(candidate)
-        return @dir = candidate
-      rescue File::Error
-        # Try next one
+        begin
+          Dir.mkdir_p(candidate)
+          return @dir = candidate
+        rescue File::Error
+          # Try next one
+        end
       end
 
       msg = String.build do |io|

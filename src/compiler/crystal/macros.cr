@@ -765,11 +765,11 @@ module Crystal::Macros
     end
 
     # Similar to `Array#each`
-    def each(&) : NilLiteral
+    def each(&) : Nil
     end
 
     # Similar to `Enumerable#each_with_index`
-    def each_with_index(&) : NilLiteral
+    def each_with_index(&) : Nil
     end
 
     # Similar to `Enumerable#select`
@@ -864,7 +864,7 @@ module Crystal::Macros
     end
 
     # Similar to `Hash#each`
-    def each(&) : NilLiteral
+    def each(&) : Nil
     end
 
     # Similar to `Hash#empty?`
@@ -888,23 +888,7 @@ module Crystal::Macros
     end
 
     # Similar to `Hash#map`
-    def map(&) : ArrayLiteral
-    end
-
-    # Similar to `Hash#select`
-    def select(&) : HashLiteral
-    end
-
-    # Returns a new `HashLiteral` with only the provided *keys*.
-    def select(*keys : ASTNode) : HashLiteral
-    end
-
-    # Similar to `Hash#reject`
-    def reject(&) : HashLiteral
-    end
-
-    # Returns a new `HashLiteral` without the provided *keys*.
-    def reject(*keys : ASTNode) : HashLiteral
+    def map : ArrayLiteral
     end
 
     # Similar to `Hash#[]?`
@@ -951,11 +935,11 @@ module Crystal::Macros
   # A named tuple literal.
   class NamedTupleLiteral < ASTNode
     # Similar to `NamedTuple#each`
-    def each(&) : NilLiteral
+    def each(&) : Nil
     end
 
     # Similar to `NamedTuple#each_with_index`
-    def each_with_index(&) : NilLiteral
+    def each_with_index(&) : Nil
     end
 
     # Similar to `NamedTuple#empty?`
@@ -979,23 +963,7 @@ module Crystal::Macros
     end
 
     # Similar to `NamedTuple#map`
-    def map(&) : ArrayLiteral
-    end
-
-    # Similar to `Hash#select`
-    def select(&) : NamedTupleLiteral
-    end
-
-    # Returns a new `NamedTupleLiteral` with only the provided *keys*.
-    def select(*keys : SymbolLiteral | StringLiteral | MacroId) : NamedTupleLiteral
-    end
-
-    # Similar to `Hash#reject`
-    def reject(&) : NamedTupleLiteral
-    end
-
-    # Returns a new `NamedTupleLiteral` without the provided *keys*.
-    def reject(*keys : SymbolLiteral | StringLiteral | MacroId) : NamedTupleLiteral
+    def map : ArrayLiteral
     end
 
     # Similar to `HashLiteral#double_splat`
@@ -1022,7 +990,7 @@ module Crystal::Macros
     end
 
     # Similar to `Range#each`
-    def each(&) : NilLiteral
+    def each(&) : Nil
     end
 
     # Similar to `Range#end`
@@ -1115,11 +1083,11 @@ module Crystal::Macros
     end
 
     # Similar to `Tuple#each`
-    def each(&) : NilLiteral
+    def each(&) : Nil
     end
 
     # Similar to `Enumerable#each_with_index`
-    def each_with_index(&) : NilLiteral
+    def each_with_index(&) : Nil
     end
 
     # Similar to `Enumerable#select`
@@ -2971,7 +2939,7 @@ module Crystal::Macros
     # {{ Bar.overrides?(Foo, "one") }} # => true
     # {{ Bar.overrides?(Foo, "two") }} # => false
     # ```
-    def overrides?(type : TypeNode, method : StringLiteral | SymbolLiteral | MacroId) : BoolLiteral
+    def overrides?(type : TypeNode, method : StringLiteral | SymbolLiteral | MacroId) : Bool
     end
 
     # Returns `self`. This method exists so you can safely call `resolve` on a node and resolve it to a type, even if it's a type already.

@@ -299,13 +299,15 @@ struct JSON::Any
     inspect_key = {0_u64, :__json_inspect__}
 
     hash.put(inspect_key, nil) do
-      # here's the root case, where we wrap with JSON::Any(...)
-      io << "JSON::Any("
-      @raw.inspect(io)
-      io << ")"
-      return
-    ensure
-      hash.delete(inspect_key)
+      begin
+        # here's the root case, where we wrap with JSON::Any(...)
+        io << "JSON::Any("
+        @raw.inspect(io)
+        io << ")"
+        return
+      ensure
+        hash.delete(inspect_key)
+      end
     end
 
     # This is the non-root case, where we don't wrap with anything.

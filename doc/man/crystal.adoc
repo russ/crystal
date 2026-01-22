@@ -116,7 +116,8 @@ a trade-off between compilation performance (decreasing per optimization level) 
 runtime performance (increasing per optimization level).
 
 Production builds should usually have the highest optimization level.  Best results
-are achieved with *--release*  which also implies *--single-module*
+are achieved with *--release*  which enables O3 optimization with parallel compilation.
+For maximum optimization, add *--single-module* (at the cost of slower compilation)
 
 *-O0*::       No optimization (default)
 *-O1*::       Low optimization

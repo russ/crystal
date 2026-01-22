@@ -82,7 +82,7 @@ class Crystal::Program
   end
 
   def macro_compile(filename)
-    time = Time.instant
+    time = Time.monotonic
 
     source = File.read(filename)
 
@@ -107,7 +107,8 @@ class Crystal::Program
     {% end %}
 
     if can_reuse_previous_compilation?(filename, executable_path, recorded_requires_path, requires_path)
-      return CompiledMacroRun.new(executable_path, time.elapsed, true)
+      elapsed_time = Time.monotonic - time
+      return CompiledMacroRun.new(executable_path, elapsed_time, true)
     end
 
     result = host_compiler.compile Compiler::Source.new(filename, source), executable_path
@@ -130,7 +131,8 @@ class Crystal::Program
       requires_with_timestamps.to_json(file)
     end
 
-    CompiledMacroRun.new(executable_path, time.elapsed, false)
+    elapsed_time = Time.monotonic - time
+    CompiledMacroRun.new(executable_path, elapsed_time, false)
   end
 
   @host_compiler : Compiler?
@@ -197,11 +199,13 @@ class Crystal::Program
     # We start with the target filename
     required_files = Set{filename}
     recorded_requires.map do |recorded_require|
-      files = @program.find_in_path(recorded_require.filename, recorded_require.relative_to)
-      required_files.concat(files) if files
-    rescue Crystal::CrystalPath::NotFoundError
-      # Maybe the file is gone
-      next
+      begin
+        files = @program.find_in_path(recorded_require.filename, recorded_require.relative_to)
+        required_files.concat(files) if files
+      rescue Crystal::CrystalPath::NotFoundError
+        # Maybe the file is gone
+        next
+      end
     end
 
     new_requires_with_timestamps = required_files.map do |required_file|

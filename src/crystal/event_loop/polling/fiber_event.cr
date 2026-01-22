@@ -7,7 +7,8 @@ class Crystal::EventLoop::Polling::FiberEvent
 
   # sleep or select timeout
   def add(timeout : Time::Span) : Nil
-    now = Crystal::System::Time.instant
+    seconds, nanoseconds = System::Time.monotonic
+    now = Time::Span.new(seconds: seconds, nanoseconds: nanoseconds)
     @event.wake_at = now + timeout
     EventLoop.current.add_timer(pointerof(@event))
   end

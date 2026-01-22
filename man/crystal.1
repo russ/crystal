@@ -258,7 +258,7 @@ details.
 .sp
 \fB\-\-release\fP
 .RS 4
-Compile in release mode. Equivalent to \fB\-O3 \-\-single\-module\fP
+Compile in release mode with O3 optimization and parallel compilation. Use \fB\-\-single\-module\fP for whole\-program optimization if needed.
 .RE
 .sp
 \fB\-s\fP, \fB\-\-stats\fP
@@ -278,8 +278,9 @@ Print statistics about the execution time.
 .sp
 \fB\-\-single\-module\fP
 .RS 4
-Generate a single LLVM module.  By default, one LLVM module is
-created for each type in a program.  \fB\-\-release\fP implies this option.
+Generate a single LLVM module for whole\-program optimization.  By default, one LLVM module is
+created for each type in a program, enabling parallel compilation. Use this flag with \fB\-\-release\fP
+for maximum optimization at the cost of slower compilation.
 .RE
 .sp
 \fB\-\-threads\fP \fINUM\fP
@@ -474,7 +475,7 @@ Optimization mode: 0 (default), 1, 2, 3. See \fBOPTIMIZATIONS\fP for details.
 .sp
 \fB\-\-release\fP
 .RS 4
-Compile in release mode. Equivalent to \fB\-O3 \-\-single\-module\fP
+Compile in release mode with O3 optimization and parallel compilation. Use \fB\-\-single\-module\fP for whole\-program optimization if needed.
 .RE
 .sp
 \fB\-s\fP, \fB\-\-stats\fP
@@ -564,7 +565,7 @@ Optimization mode: 0 (default), 1, 2, 3. See \fBOPTIMIZATIONS\fP for details.
 .sp
 \fB\-\-release\fP
 .RS 4
-Compile in release mode. Equivalent to \fB\-O3 \-\-single\-module\fP
+Compile in release mode with O3 optimization and parallel compilation. Use \fB\-\-single\-module\fP for whole\-program optimization if needed.
 .RE
 .sp
 \fB\-s\fP, \fB\-\-stats\fP
@@ -774,7 +775,8 @@ a trade\-off between compilation performance (decreasing per optimization level)
 runtime performance (increasing per optimization level).
 .sp
 Production builds should usually have the highest optimization level.  Best results
-are achieved with \fB\-\-release\fP  which also implies \fB\-\-single\-module\fP
+are achieved with \fB\-\-release\fP  which enables O3 optimization with parallel compilation.
+For maximum optimization, add \fB\-\-single\-module\fP (at the cost of slower compilation)
 .sp
 \fB\-O0\fP
 .RS 4

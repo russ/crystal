@@ -18,9 +18,9 @@ module Crystal
       print_stats
       print_progress
 
-      time_start = Time.instant
+      time_start = Time.monotonic
       retval = yield
-      time_taken = time_start.elapsed
+      time_taken = Time.monotonic - time_start
 
       print_stats(time_taken)
       print_progress

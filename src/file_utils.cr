@@ -333,8 +333,10 @@ module FileUtils
   def mv(srcs : Enumerable(Path | String), dest : Path | String) : Nil
     raise ArgumentError.new("No such directory : #{dest}") unless Dir.exists?(dest)
     srcs.each do |src|
-      mv(src, File.join(dest, File.basename(src)))
-    rescue File::Error
+      begin
+        mv(src, File.join(dest, File.basename(src)))
+      rescue File::Error
+      end
     end
   end
 
@@ -439,8 +441,10 @@ module FileUtils
   # ```
   def rm_rf(paths : Enumerable(Path | String)) : Nil
     paths.each do |path|
-      rm_r(path)
-    rescue File::Error
+      begin
+        rm_r(path)
+      rescue File::Error
+      end
     end
   end
 

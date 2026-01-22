@@ -30,7 +30,7 @@ with --target-triple or the hosts default, if none is given.
 Show full error trace.
 *-O* _LEVEL_::	 Optimization mode: 0 (default), 1, 2, 3. See *OPTIMIZATIONS* for details.
 *--release*::
-Compile in release mode. Equivalent to *-O3 --single-module*
+Compile in release mode with O3 optimization and parallel compilation. Use *--single-module* for whole-program optimization if needed
 *-s*, *--stats*::
 Print statistics about the different compiler stages for the current build. Output time and used memory for each compiler
 process.

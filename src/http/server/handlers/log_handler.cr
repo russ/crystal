@@ -11,12 +11,13 @@ class HTTP::LogHandler
   end
 
   def call(context : HTTP::Server::Context) : Nil
-    start = Time.instant
+    start = Time.monotonic
 
     begin
       call_next(context)
     ensure
-      elapsed_text = elapsed_text(start.elapsed)
+      elapsed = Time.monotonic - start
+      elapsed_text = elapsed_text(elapsed)
 
       req = context.request
       res = context.response

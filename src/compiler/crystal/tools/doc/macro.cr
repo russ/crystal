@@ -20,7 +20,7 @@ class Crystal::Doc::Macro
   end
 
   def doc
-    @macro.doc.try &.strip.lchop(":showdoc:").strip
+    @macro.doc
   end
 
   def doc_copied_from
@@ -55,13 +55,7 @@ class Crystal::Doc::Macro
   end
 
   def visibility
-    case @macro.visibility
-    in .public?
-    in .protected?
-      "protected"
-    in .private?
-      "private"
-    end
+    @type.visibility
   end
 
   def real_name

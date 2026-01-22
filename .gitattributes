@@ -34,3 +34,6 @@ devenv.lock -merge linguist-generated
 ## Syntax highlighting
 
 Makefile.win linguist-language=makefile
+
+# Use bd merge for beads JSONL files
+.beads/issues.jsonl merge=beads
